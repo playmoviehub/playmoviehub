@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="PlayMovieHub — Movies & series from around the world. Hindi Dubbed, Bollywood, Hollywood and Korean titles to watch online and download in your preferred quality." />
+<meta property="og:title" content="PlayMovieHub — Hindi Dubbed, Bollywood, Hollywood & Korean" />
+<meta property="og:description" content="Movies & series from around the world — Hindi Dubbed, Bollywood, Hollywood and Korean, all in one place." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='.6' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M26 20v24l20-12z' fill='%23fff'/%3E%3C/svg%3E" />
+<title>PlayMovieHub — Movies &amp; Series From Around The World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070812; --bg2:#0b0d20; --panel:#12142b; --panel2:#181b38;
+    --line:rgba(139,146,255,.18); --text:#f2f3ff; --muted:#a6a9cf; --faint:#767bb0;
+    --blue:#3b82f6; --violet:#8b5cf6; --cyan:#38bdf8; --amber:#fbbf24;
+    --grad:linear-gradient(92deg,#2563eb,#7c3aed 60%,#a855f7);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(7,8,18,.86); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    max-width:1280px;margin:0 auto;padding:10px 20px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .logo{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:1.12rem;letter-spacing:0;min-height:40px;white-space:nowrap}
+  .logo .wave{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;flex:none}
+  .logo em{font-style:normal;background:linear-gradient(92deg,#60a5fa,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav.main{display:flex;gap:4px;flex-wrap:wrap}
+  nav.main button{
+    background:none;border:0;padding:9px 13px;border-radius:999px;min-height:38px;
+    color:var(--muted);font-weight:600;font-size:.95rem;
+  }
+  nav.main button:hover{color:var(--text);background:rgba(124,58,237,.14)}
+  nav.main button.active{color:#fff;background:var(--grad)}
+  .header-tools{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .search{
+    display:flex;align-items:center;gap:8px;background:var(--panel);
+    border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:40px;
+  }
+  .search svg{flex:none;opacity:.7}
+  .search input{background:none;border:0;outline:0;width:170px;color:var(--text);min-height:38px}
+  .search input::placeholder{color:var(--faint)}
+  .mylist-btn{
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:8px 15px;min-height:40px;font-weight:600;color:var(--muted);
+  }
+  .mylist-btn.active{color:#fff;background:var(--grad);border-color:transparent}
+  .mylist-btn .count{
+    display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;
+    border-radius:999px;background:rgba(255,255,255,.16);font-size:.78rem;margin-left:5px;vertical-align:2px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;transition:opacity .5s ease}
+  .hero-shade{position:absolute;inset:0;background:
+    linear-gradient(90deg,rgba(7,8,18,.92) 0%,rgba(7,8,18,.55) 45%,rgba(7,8,18,.05) 75%),
+    linear-gradient(0deg,var(--bg) 2%,transparent 45%)}
+  .hero-content{position:relative;max-width:1280px;margin:0 auto;width:100%;padding:110px 20px 54px}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.8rem;letter-spacing:.14em;
+    text-transform:uppercase;color:#c4b5fd;background:rgba(124,58,237,.18);
+    border:1px solid rgba(167,139,250,.4);padding:6px 12px;border-radius:999px;
+  }
+  .hero h1{
+    font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.02em;
+    font-size:clamp(3.4rem,9vw,6.2rem);line-height:.95;margin:16px 0 10px;max-width:12ch;
+    text-shadow:0 6px 40px rgba(0,0,0,.6);
+  }
+  .hero-meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:#d6d8f5;font-weight:600}
+  .hero-meta .star{color:var(--amber)}
+  .badge{border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:1px 7px;font-size:.78rem;font-weight:700}
+  .hero p{max-width:56ch;color:#cfd2f2;font-size:1.05rem;line-height:1.55;margin:14px 0 24px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;border:0;border-radius:12px;
+    padding:13px 24px;min-height:50px;font-weight:700;font-size:1rem;text-decoration:none;
+  }
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(99,62,237,.45)}
+  .btn-primary:hover{filter:brightness(1.12)}
+  .btn-ghost{background:rgba(18,20,43,.72);color:var(--text);border:1px solid var(--line);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(38,41,80,.85)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .hero-dots{position:absolute;right:22px;bottom:26px;display:flex;gap:8px;z-index:2}
+  .hero-dots button{
+    width:34px;height:34px;border-radius:999px;border:0;background:transparent;
+    display:grid;place-items:center;padding:0;
+  }
+  .hero-dots button::after{content:"";width:26px;height:4px;border-radius:99px;background:rgba(255,255,255,.3)}
+  .hero-dots button.active::after{background:linear-gradient(90deg,#60a5fa,#c084fc)}
+
+  /* ---------- Sections & cards ---------- */
+  main{max-width:1280px;margin:0 auto;padding:6px 20px 30px}
+  section{margin-top:38px}
+  .section-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .section-head h2{font-size:1.45rem;margin:0;font-weight:800}
+  .section-head h2 .accent{background:linear-gradient(92deg,#60a5fa,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .section-head .sub{color:var(--faint);font-weight:500}
+  .view-all{
+    margin-left:auto;background:none;border:0;color:#c4b5fd;font-weight:700;
+    padding:8px 6px;min-height:38px;
+  }
+  .view-all:hover{color:#fff}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 4px}
+  .chip{
+    background:var(--panel);border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;padding:9px 16px;min-height:40px;font-weight:600;
+  }
+  .chip:hover{color:var(--text)}
+  .chip.active{background:var(--grad);color:#fff;border-color:transparent}
+  .filters select{
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:9px 14px;min-height:40px;color:var(--text);font-weight:600;max-width:100%;
+  }
+  .filters .push{margin-left:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;text-align:left;padding:0;width:100%;
+    transition:transform .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.55)}
+  .poster{position:relative;aspect-ratio:2/3;overflow:hidden;background:var(--panel2)}
+  .poster img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+  .poster .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,6,16,.88) 0%,transparent 42%)}
+  .poster .ptitle{
+    position:absolute;left:12px;right:12px;bottom:10px;
+    font-family:"Bebas Neue",sans-serif;font-size:1.35rem;letter-spacing:.03em;line-height:1.02;
+    text-shadow:0 2px 14px rgba(0,0,0,.8);
+  }
+  .poster .quality{
+    position:absolute;top:10px;left:10px;background:rgba(7,8,18,.78);border:1px solid rgba(147,197,253,.5);
+    color:#bfdbfe;font-size:.7rem;font-weight:800;letter-spacing:.06em;padding:3px 7px;border-radius:6px;
+  }
+  .poster .kind{
+    position:absolute;top:10px;right:10px;background:var(--grad);color:#fff;
+    font-size:.7rem;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:6px;
+  }
+  .poster .play{
+    position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .18s ease;
+    background:rgba(10,10,28,.35);
+  }
+  .card:hover .play,.card:focus-visible .play{opacity:1}
+  .poster .play span{
+    width:56px;height:56px;border-radius:50%;background:var(--grad);display:grid;place-items:center;
+    box-shadow:0 12px 32px rgba(99,62,237,.55);
+  }
+  .card-body{padding:12px 13px 14px}
+  .card-body h3{margin:0 0 5px;font-size:1rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-meta{display:flex;gap:9px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;font-weight:500}
+  .card-meta .star{color:var(--amber);font-weight:700}
+  .empty{
+    border:1px dashed var(--line);border-radius:var(--radius);padding:38px 22px;text-align:center;color:var(--muted);
+  }
+  .empty strong{color:var(--text);display:block;font-size:1.1rem;margin-bottom:6px}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:56px;background:var(--bg2)}
+  .footer-inner{max-width:1280px;margin:0 auto;padding:34px 20px 40px;display:grid;gap:14px}
+  .footer-inner .tagline{color:var(--muted);margin:0}
+  .footer-links{display:flex;gap:8px;flex-wrap:wrap}
+  .footer-links button{background:none;border:0;color:var(--muted);font-weight:600;padding:8px 10px;min-height:38px;border-radius:8px}
+  .footer-links button:hover{color:var(--text);background:rgba(124,58,237,.14)}
+  .footer-note{color:var(--faint);font-size:.9rem;margin:0;max-width:72ch;line-height:1.55}
+  .link-status{color:var(--muted);font-size:.92rem;margin:0}
+  .link-status strong{color:#c4b5fd}
+
+  /* ---------- Modals ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:80;background:rgba(4,5,12,.78);backdrop-filter:blur(6px);
+    display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:22px 14px 40px;
+  }
+  .overlay.open{display:flex}
+  .sheet{
+    background:var(--bg2);border:1px solid var(--line);border-radius:20px;width:100%;max-width:860px;
+    overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .sheet-backdrop{position:relative;aspect-ratio:16/7;background-size:cover;background-position:center 25%}
+  .sheet-backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg2) 4%,transparent 55%)}
+  .close-btn{
+    position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(7,8,18,.8);color:#fff;font-size:1.15rem;display:grid;place-items:center;
+  }
+  .sheet-body{padding:0 26px 28px;position:relative}
+  .sheet-head{display:flex;gap:20px;align-items:flex-end;margin-top:-64px;position:relative;z-index:2}
+  .sheet-head img{width:128px;aspect-ratio:2/3;object-fit:cover;object-position:center 18%;border-radius:12px;border:1px solid var(--line);flex:none}
+  .sheet-head h2{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:2.6rem;line-height:1;margin:0 0 8px;letter-spacing:.02em}
+  .sheet-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:600;align-items:center}
+  .sheet-meta .star{color:var(--amber)}
+  .sheet-body .story{color:#d3d6f4;line-height:1.65;margin:20px 0 6px;max-width:70ch}
+  .detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 4px}
+  .detail-grid div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .detail-grid dt{color:var(--faint);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+  .detail-grid dd{margin:0;font-weight:600}
+  .sheet-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .download-box{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+  .download-box h3{margin:0 0 4px;font-size:1.15rem}
+  .download-box p{color:var(--muted);margin:0 0 14px}
+  .dl-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .dl-btn{
+    display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;min-height:58px;text-align:left;font-weight:700;width:100%;
+    text-decoration:none;color:var(--text);
+  }
+  .dl-btn:hover{border-color:rgba(167,139,250,.6);background:var(--panel2)}
+  .dl-btn small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+  .dl-btn small.soon{color:var(--amber)}
+  .dl-btn .dl-icon{width:38px;height:38px;border-radius:10px;background:var(--grad);display:grid;place-items:center;flex:none}
+  .related{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+  .related h3{margin:0 0 14px;font-size:1.15rem}
+  .related .grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+
+  /* Player */
+  .player-sheet{max-width:960px}
+  .player-head{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .player-head h2{margin:0;font-size:1.2rem}
+  .player-head .sub{color:var(--muted);font-size:.9rem}
+  .player-head .close-btn{position:static;margin-left:auto;flex:none}
+  .player-wrap{background:#000}
+  .player-wrap video,.player-wrap iframe{width:100%;aspect-ratio:16/9;display:block;background:#000;border:0}
+  .player-note{padding:14px 20px 4px;color:var(--muted);line-height:1.55;margin:0}
+  .player-actions{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px 4px}
+  .player-actions .btn{padding:10px 18px;min-height:44px;font-size:.95rem}
+  .episodes{padding:10px 20px 6px}
+  .episodes h3{margin:6px 0 12px;font-size:1.05rem}
+  .ep-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .ep-btn{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    min-height:52px;text-align:left;font-weight:700;
+  }
+  .ep-btn small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+  .ep-btn.active{background:var(--grad);color:#fff;border-color:transparent}
+  .ep-btn.active small{color:#e0e7ff}
+  .player-downloads{padding:14px 20px 24px}
+  .player-downloads h3{margin:6px 0 12px;font-size:1.05rem}
+
+  /* Info / request sheets */
+  .info-sheet{max-width:680px}
+  .info-head{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line)}
+  .info-head h2{margin:0;font-size:1.3rem}
+  .info-head .close-btn{position:static;margin-left:auto;flex:none}
+  .info-body{padding:20px 22px 26px;line-height:1.65;color:#d3d6f4}
+  .info-body p{margin:0 0 14px}
+  .info-body strong{color:var(--text)}
+  .form-field{margin-bottom:14px}
+  .form-field label{display:block;font-weight:700;margin-bottom:6px}
+  .form-field input,.form-field select,.form-field textarea{
+    width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;min-height:48px;color:var(--text);outline:0;
+  }
+  .form-field textarea{min-height:84px;resize:vertical}
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:rgba(167,139,250,.65)}
+
+  /* Toast + back to top */
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);z-index:120;background:#1b1e3f;border:1px solid rgba(167,139,250,.5);
+    color:var(--text);border-radius:14px;padding:14px 18px;width:max-content;max-width:min(92vw,480px);
+    box-shadow:0 18px 50px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+    line-height:1.5;font-weight:500;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .back-top{
+    position:fixed;right:18px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--grad);color:#fff;display:none;place-items:center;
+    box-shadow:0 12px 32px rgba(99,62,237,.5);
+  }
+  .back-top.show{display:grid}
+
+  @media (max-width:720px){
+    .header-inner{gap:10px;padding:10px 14px}
+    nav.main{order:3;width:100%}
+    nav.main button{padding:8px 11px;font-size:.9rem}
+    .search input{width:118px}
+    .hero{min-height:560px}
+    .hero-content{padding:84px 16px 64px}
+    main{padding:6px 14px 24px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+    .filters .push{margin-left:0}
+    .sheet-body{padding:0 18px 24px}
+    .sheet-head{margin-top:-46px;gap:14px}
+    .sheet-head img{width:92px}
+    .sheet-head h2{font-size:2rem}
+    .sheet-backdrop{aspect-ratio:16/9}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .card,.hero-bg,.toast,.back-top{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#" id="logoHome" aria-label="PlayMovieHub home">
+      <span class="wave" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#fff"/></svg>
+      </span>
+      Play<em>MovieHub</em>
+    </a>
+    <nav class="main" id="mainNav" aria-label="Categories">
+      <button type="button" data-cat="all" class="active">Home</button>
+      <button type="button" data-cat="hindi">Hindi Dubbed</button>
+      <button type="button" data-cat="bollywood">Bollywood</button>
+      <button type="button" data-cat="hollywood">Hollywood</button>
+      <button type="button" data-cat="korean">Korean</button>
+      <button type="button" data-cat="series">Series</button>
+    </nav>
+    <div class="header-tools">
+      <label class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a6a9cf" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="searchInput" type="search" placeholder="Search movies…" aria-label="Search movies and series" />
+      </label>
+      <button type="button" class="mylist-btn" id="myListBtn">My List<span class="count" id="myListCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" aria-label="Featured title">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <span class="hero-tag" id="heroTag">Featured</span>
+    <h1 id="heroTitle"></h1>
+    <div class="hero-meta" id="heroMeta"></div>
+    <p id="heroStory"></p>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary" id="heroWatch">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#fff"/></svg>
+        Watch Now
+      </button>
+      <button type="button" class="btn btn-ghost" id="heroDownload">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+        Download
+      </button>
+      <button type="button" class="btn btn-ghost" id="heroInfo">More Info</button>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots" aria-label="Featured titles"></div>
+</section>
+
+<main>
+  <div class="filters" id="filters">
+    <button type="button" class="chip active" data-cat="all">All</button>
+    <button type="button" class="chip" data-cat="hindi">Hindi Dubbed</button>
+    <button type="button" class="chip" data-cat="bollywood">Bollywood</button>
+    <button type="button" class="chip" data-cat="hollywood">Hollywood</button>
+    <button type="button" class="chip" data-cat="korean">Korean</button>
+    <button type="button" class="chip" data-cat="series">Series</button>
+    <select id="genreSelect" class="push" aria-label="Filter by genre">
+      <option value="all">All Genres</option>
+      <option>Action</option>
+      <option>Romance</option>
+      <option>Drama</option>
+      <option>Thriller</option>
+      <option>Comedy</option>
+      <option>Sci-Fi</option>
+      <option>Horror</option>
+      <option>Animation</option>
+    </select>
+    <select id="yearSelect" aria-label="Filter by year">
+      <option value="all">All Years</option>
+    </select>
+    <select id="sortSelect" aria-label="Sort titles">
+      <option value="recommended">Sort: Recommended</option>
+      <option value="latest">Sort: Latest Added</option>
+      <option value="rating">Sort: Top Rated</option>
+      <option value="year">Sort: Newest Year</option>
+      <option value="az">Sort: A–Z</option>
+    </select>
+  </div>
+
+  <div id="homeSections"></div>
+
+  <section id="browseSection" hidden>
+    <div class="section-head">
+      <h2 id="browseTitle">Results</h2>
+      <span class="sub" id="browseSub"></span>
+    </div>
+    <div class="grid" id="browseGrid"></div>
+    <div class="empty" id="browseEmpty" hidden>
+      <strong>Kuch nahi mila</strong>
+      Search ya filter change karke dobara try karein.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <a class="logo" href="#" id="logoHome2" aria-label="PlayMovieHub home">
+      <span class="wave" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#fff"/></svg>
+      </span>
+      Play<em>MovieHub</em>
+    </a>
+    <p class="tagline">Movies &amp; Series From Around The World — Hindi Dubbed, Bollywood, Hollywood &amp; Korean, sab ek jagah.</p>
+    <div class="footer-links" id="footerLinks">
+      <button type="button" data-cat="hindi">Hindi Dubbed</button>
+      <button type="button" data-cat="bollywood">Bollywood</button>
+      <button type="button" data-cat="hollywood">Hollywood</button>
+      <button type="button" data-cat="korean">Korean</button>
+      <button type="button" data-cat="series">Series</button>
+    </div>
+    <div class="footer-links" id="footerPages">
+      <button type="button" data-page="about">About</button>
+      <button type="button" id="requestBtn">Request a Title</button>
+      <button type="button" data-page="contact">Contact</button>
+      <button type="button" data-page="dmca">DMCA</button>
+      <button type="button" data-page="privacy">Privacy Policy</button>
+      <button type="button" data-page="terms">Terms of Use</button>
+    </div>
+    <p class="link-status" id="linkStatus"></p>
+    <p class="footer-note">PlayMovieHub par sirf wohi content stream aur download hota hai jis ke rights website ke paas hon. Jin titles ke links abhi nahi lage, un par “Jald aa raha hai” nazar aayega — links lagtay hi woh khud active ho jayenge.</p>
+    <p class="footer-note">© <span id="yearNow"></span> PlayMovieHub. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Detail modal -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="sheet">
+    <div class="sheet-backdrop" id="detailBackdrop">
+      <button type="button" class="close-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-head">
+        <img id="detailPoster" alt="" />
+        <div>
+          <h2 id="detailTitle"></h2>
+          <div class="sheet-meta" id="detailMeta"></div>
+        </div>
+      </div>
+      <p class="story" id="detailStory"></p>
+      <dl class="detail-grid" id="detailGrid"></dl>
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-primary" id="detailWatch">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#fff"/></svg>
+          Watch Now
+        </button>
+        <button type="button" class="btn btn-ghost" id="detailTrailer" hidden>▶ Trailer</button>
+        <button type="button" class="btn btn-ghost" id="detailList">+ My List</button>
+      </div>
+      <div class="download-box">
+        <h3>Download</h3>
+        <p id="downloadHint">Apni pasand ki quality choose karein:</p>
+        <div class="dl-row" id="downloadRow"></div>
+      </div>
+      <div class="related" id="relatedBox">
+        <h3>More Like This</h3>
+        <div class="grid" id="relatedGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Player modal -->
+<div class="overlay" id="playerOverlay" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+  <div class="sheet player-sheet">
+    <div class="player-head">
+      <div>
+        <h2 id="playerTitle"></h2>
+        <div class="sub" id="playerSub"></div>
+      </div>
+      <button type="button" class="close-btn" data-close aria-label="Close player">✕</button>
+    </div>
+    <div class="player-wrap" id="playerWrap"></div>
+    <p class="player-note" id="playerNote" hidden></p>
+    <div class="player-actions" id="playerActions" hidden>
+      <button type="button" class="btn btn-ghost" id="prevEp">← Previous Episode</button>
+      <button type="button" class="btn btn-primary" id="nextEp">Next Episode →</button>
+    </div>
+    <div class="episodes" id="episodesBox" hidden>
+      <h3>Episodes</h3>
+      <div class="ep-list" id="episodeList"></div>
+    </div>
+    <div class="player-downloads">
+      <h3 id="playerDlTitle">Download</h3>
+      <div class="dl-row" id="playerDownloadRow"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Info page modal -->
+<div class="overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="sheet info-sheet">
+    <div class="info-head">
+      <h2 id="infoTitle"></h2>
+      <button type="button" class="close-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="info-body" id="infoBody"></div>
+  </div>
+</div>
+
+<!-- Request modal -->
+<div class="overlay" id="requestOverlay" role="dialog" aria-modal="true" aria-labelledby="requestTitle">
+  <div class="sheet info-sheet">
+    <div class="info-head">
+      <h2 id="requestTitle">Request a Title</h2>
+      <button type="button" class="close-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="info-body">
+      <p>Jo movie ya series aap PlayMovieHub par dekhna chahte hain, us ka naam likh kar request bhej dein.</p>
+      <form id="requestForm">
+        <div class="form-field">
+          <label for="reqTitle">Movie / Series ka naam</label>
+          <input id="reqTitle" type="text" placeholder="Masalan: Seoul Rain Season 2" required />
+        </div>
+        <div class="form-field">
+          <label for="reqCat">Category</label>
+          <select id="reqCat">
+            <option>Hindi Dubbed</option>
+            <option>Bollywood</option>
+            <option>Hollywood</option>
+            <option>Korean</option>
+            <option>Series</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="reqNote">Note (optional)</label>
+          <textarea id="reqNote" placeholder="Year, language ya quality — jo bhi batana chahen"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="requestSubmit">Request Bhejein</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="back-top" id="backTop" aria-label="Back to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var POSTERS = {
+    action: "assets/poster-action.webp",
+    bollywood: "assets/poster-bollywood.webp",
+    korean: "assets/poster-korean.webp",
+    hero: "assets/hero.webp"
+  };
+
+  /* Sample video — sirf tab chalti hai jab title ka apna watch link na laga ho. */
+  var SAMPLE_VIDEO = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4";
+
+  /* Supabase: asal titles database se lane ke liye sirf anon/publishable key
+     yahan daalein (Supabase dashboard -> Settings -> API Keys).
+     RLS public-read policy lagi hai, is liye ye key browser mein mehfooz hai.
+     Service-role key KABHI yahan na daalein. Key khali ho ya database khali
+     ho to neeche wala demo catalog hi dikhega. */
+  var SUPABASE_URL = "https://rlcyecgsrqerqoqfnpcx.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_bxqfzRnLuie8ioy5Tx6s2w_r-7hO32f";
+
+  function posterSrc(t){
+    if(t.posterUrl) return t.posterUrl;
+    return POSTERS[t.poster] || POSTERS.hero;
+  }
+
+  /* ============================================================
+     LINKS KAISE LAGAYEIN (har title ke andar):
+       watch: "https://..."      <- MP4 direct link, ya YouTube / Vimeo /
+                                    kisi bhi embed player ka link
+       trailer: "https://..."    <- optional, button tabhi dikhega
+       downloads: { "480p":"https://...", "720p":"https://...", "1080p":"https://..." }
+                                    size ke saath: "720p":{url:"https://...", size:"900 MB"}
+     Series ke har episode ke alag links:
+       episodeLinks: {
+         1:{ watch:"https://...", downloads:{"720p":"https://..."} },
+         2:{ watch:"https://...", downloads:{"720p":"https://..."} }
+       }
+     Khali "" ka matlab: link abhi nahi laga — player mein sample video
+     chalegi aur download par "Jald aa raha hai" dikhega.
+     ============================================================ */
+  var CATALOG = [
+    /* ---------- Hindi Dubbed ---------- */
+    {id:1, title:"Neon City", cat:"hindi", kind:"Movie", genre:"Action", year:2026, rating:8.7, duration:"2h 14m", lang:"Hindi Dubbed", quality:"4K", poster:"hero", hue:0, featured:true, tag:"Hindi Dubbed • Featured",
+     cast:"Arjun Mehra, Sara Khan", director:"R. Verma",
+     story:"Ek akela vigilante barish se bheegi neon city ki galiyon mein ek taqatwar crime syndicate ke khilaf khada ho jata hai. Har raat ek nayi jung, har qadam ek naya khatra.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:2, title:"Shadow Protocol", cat:"hindi", kind:"Movie", genre:"Thriller", year:2025, rating:8.4, duration:"1h 58m", lang:"Hindi Dubbed", quality:"1080p", poster:"action", hue:18,
+     cast:"Vikram Sethi, Ananya Roy", director:"K. Malhotra",
+     story:"Ek retired agent ko ek aakhri mission par wapas bulaya jata hai — lekin is dafa dushman us ke apne hi system ke andar chhupa hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:3, title:"Iron Vengeance", cat:"hindi", kind:"Movie", genre:"Action", year:2025, rating:8.1, duration:"2h 05m", lang:"Hindi Dubbed", quality:"1080p", poster:"action", hue:-24,
+     cast:"Rohan Das, Meera Iyer", director:"S. Qureshi",
+     story:"Dhokha khaya hua ek fighter apne sheher wapas aata hai aur un sab se hisaab barabar karta hai jinhon ne us ki zindagi barbaad ki thi.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:4, title:"Galaxy Heist", cat:"hindi", kind:"Movie", genre:"Sci-Fi", year:2026, rating:8.9, duration:"2h 22m", lang:"Hindi Dubbed", quality:"4K", poster:"hero", hue:36,
+     cast:"Kabir Anand, Zara Sheikh", director:"N. Pillai",
+     story:"Chaar ajnabi chor, ek namumkin chori — aur poori galaxy ki sab se mehfooz vault. Plan perfect tha, jab tak sab kuch ulta nahi ho gaya.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:17, title:"Dragon Fist Returns", cat:"hindi", kind:"Movie", genre:"Action", year:2026, rating:8.5, duration:"1h 56m", lang:"Hindi Dubbed", quality:"1080p", poster:"action", hue:70,
+     cast:"Dev Chauhan, Li Wei", director:"H. Tanaka",
+     story:"Das saal baad ek martial arts master apne gaon wapas aata hai, jahan purana dushman ab bhi us ka intezaar kar raha hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:18, title:"Ghost Station", cat:"hindi", kind:"Movie", genre:"Horror", year:2025, rating:7.8, duration:"1h 44m", lang:"Hindi Dubbed", quality:"1080p", poster:"hero", hue:-70,
+     cast:"Ishita Bose, Farhan Ali", director:"M. D'Souza",
+     story:"Aadhi raat ki aakhri train, ek sunsaan station aur woh musafir jo saalon pehle mar chuke thay. Is safar se koi wapas nahi aata.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:19, title:"Robot Dost", cat:"hindi", kind:"Movie", genre:"Animation", year:2026, rating:8.6, duration:"1h 38m", lang:"Hindi Dubbed", quality:"4K", poster:"hero", hue:110,
+     cast:"Awaaz: Chintu, Bulbul", director:"P. Nair",
+     story:"Ek chhota sa robot aur ek akeli ladki ki dosti — hasi, aansu aur ek aisi adventure jo poori family ko pasand aayegi.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+
+    /* ---------- Bollywood ---------- */
+    {id:5, title:"Chandni Raatein", cat:"bollywood", kind:"Movie", genre:"Romance", year:2026, rating:8.6, duration:"2h 31m", lang:"Hindi", quality:"4K", poster:"bollywood", hue:0, featured:true, tag:"Bollywood • Featured",
+     cast:"Aarav Kapoor, Diya Malhotra", director:"S. Bhansali Jr.",
+     story:"Ek shaadi ke season mein do ajnabi baar baar takrate hain, aur har mulaqat ke saath mohabbat thodi aur gehri hoti jati hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:6, title:"Dil Ka Safar", cat:"bollywood", kind:"Movie", genre:"Drama", year:2025, rating:8.3, duration:"2h 18m", lang:"Hindi", quality:"1080p", poster:"bollywood", hue:22,
+     cast:"Nikhil Rao, Priya Sharma", director:"A. Kashyap",
+     story:"Chhote sheher se Mumbai tak ka safar — khwab, qurbani aur ek aisi mohabbat jo har imtihan mein kamyab hoti hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:7, title:"Mumbai Masti", cat:"bollywood", kind:"Movie", genre:"Comedy", year:2025, rating:7.9, duration:"2h 02m", lang:"Hindi", quality:"1080p", poster:"bollywood", hue:-20,
+     cast:"Golu, Bablu, Sweety", director:"R. Shetty",
+     story:"Teen dost, ek galat fehmi aur poora Mumbai un ke peechay. Hansi ka full package, family ke saath dekhne ke liye perfect.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:8, title:"Pyaar Ka Mausam", cat:"bollywood", kind:"Series", genre:"Romance", year:2026, rating:8.8, duration:"12 Episodes", lang:"Hindi", quality:"1080p", poster:"bollywood", hue:44, episodes:12,
+     cast:"Yash Thakur, Kiara Sen", director:"V. Chopra",
+     story:"Barishon ke mausam mein shuru hone wali ek kahani jo har episode ke saath ek naya mod leti hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}, episodeLinks:{}},
+    {id:20, title:"Shaadi Squad", cat:"bollywood", kind:"Movie", genre:"Comedy", year:2026, rating:8.0, duration:"2h 11m", lang:"Hindi", quality:"1080p", poster:"bollywood", hue:80,
+     cast:"Ritu Verma, Aman Gupta", director:"K. Johar Jr.",
+     story:"Ek wedding planner, saat shaadiyan aur har shaadi mein ek naya hungama. Hansi rukne ka naam nahi legi.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:21, title:"Veer Yodha", cat:"bollywood", kind:"Movie", genre:"Action", year:2025, rating:8.4, duration:"2h 40m", lang:"Hindi", quality:"4K", poster:"bollywood", hue:-55,
+     cast:"Ranveer Singh Rathore, Anushka Rao", director:"S. Rajamouli Jr.",
+     story:"Ek yodha, ek qasam aur ek saltanat ki qismat. Talwaron ki goonj aur jazbaat ka toofan ek saath.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:22, title:"Mohabbat Express", cat:"bollywood", kind:"Series", genre:"Romance", year:2025, rating:8.2, duration:"10 Episodes", lang:"Hindi", quality:"1080p", poster:"bollywood", hue:130, episodes:10,
+     cast:"Aditya Roy, Sana Sheikh", director:"I. Ali",
+     story:"Delhi se Goa tak ki train, do ajnabi aur das stations par badalti hui ek mohabbat bhari kahani.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}, episodeLinks:{}},
+
+    /* ---------- Hollywood ---------- */
+    {id:9, title:"Midnight Protocol", cat:"hollywood", kind:"Movie", genre:"Thriller", year:2026, rating:8.5, duration:"2h 09m", lang:"English", quality:"4K", poster:"action", hue:52,
+     cast:"Jack Mercer, Elena Voss", director:"D. Fincher Jr.",
+     story:"Aadhi raat ko ek coded signal poori duniya ke systems ko hila deta hai, aur ek analyst ke paas sach tak pohanchne ke liye sirf chand ghantay hain.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:10, title:"Starfall", cat:"hollywood", kind:"Movie", genre:"Sci-Fi", year:2025, rating:8.8, duration:"2h 36m", lang:"English", quality:"4K", poster:"hero", hue:-32,
+     cast:"Nova Reyes, Caleb Ford", director:"C. Nolan Jr.",
+     story:"Jab aasman se girne wale sitare ek raaz kholte hain, ek chhoti si team insaniyat ki hifazat ke liye sab se badi qurbani dene nikal padti hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:11, title:"The Silent Ocean", cat:"hollywood", kind:"Movie", genre:"Drama", year:2025, rating:8.2, duration:"1h 54m", lang:"English", quality:"1080p", poster:"hero", hue:64,
+     cast:"Thomas Hale, Mara Lind", director:"A. Lindqvist",
+     story:"Ek sailor aur ek khoya hua signal — samandar ki khamoshi mein chhupi ek aisi kahani jo dil ko chhoo jati hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:12, title:"Velocity Zero", cat:"hollywood", kind:"Movie", genre:"Action", year:2026, rating:8.0, duration:"1h 47m", lang:"English", quality:"1080p", poster:"action", hue:-48,
+     cast:"Rex Donovan, Ivy Chen", director:"J. Wan Jr.",
+     story:"Sheher ki sab se tez driver ko ek raat mein woh kaam karna hai jo namumkin lagta hai — warna sab kuch khatam.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:23, title:"Crimson Harbor", cat:"hollywood", kind:"Movie", genre:"Thriller", year:2026, rating:8.7, duration:"2h 18m", lang:"English", quality:"4K", poster:"action", hue:-90, featured:true, tag:"Hollywood • Featured",
+     cast:"Dante Cole, Ruby Hart", director:"M. Scorsese Jr.",
+     story:"Bandargah ke andheron mein ek detective us qaatil ke peechay hai jo har jurm ke baad ek surkh nishaan chhor jata hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:24, title:"Paper Moon Bakery", cat:"hollywood", kind:"Movie", genre:"Comedy", year:2025, rating:7.9, duration:"1h 49m", lang:"English", quality:"1080p", poster:"bollywood", hue:160,
+     cast:"June Park, Oliver Reed", director:"N. Ephron Jr.",
+     story:"Ek chhoti si bakery, ek sakht mizaj chef aur mohabbat ki meethi si recipe — dil khush kar dene wali film.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:25, title:"Echoes of Tomorrow", cat:"hollywood", kind:"Series", genre:"Sci-Fi", year:2026, rating:9.0, duration:"8 Episodes", lang:"English", quality:"4K", poster:"hero", hue:150, episodes:8,
+     cast:"Silas Grey, Ada Monroe", director:"R. Scott Jr.",
+     story:"Har episode mein waqt ek din peechay chala jata hai — aur sirf ek shakhs ko yaad rehta hai ke kal kya hua tha.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}, episodeLinks:{}},
+
+    /* ---------- Korean ---------- */
+    {id:13, title:"Seoul Rain", cat:"korean", kind:"Series", genre:"Romance", year:2026, rating:9.1, duration:"16 Episodes", lang:"Korean • Hindi Subs", quality:"1080p", poster:"korean", hue:0, featured:true, tag:"Korean Series • Featured", episodes:16,
+     cast:"Kim Ji-woo, Park Seo-yeon", director:"Han Ji-min",
+     story:"Barish wali ek shaam, ek chhatri aur do ajnabi. Seoul ki galiyon mein shuru hone wali ye mohabbat har episode mein dil jeet leti hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}, episodeLinks:{}},
+    {id:14, title:"My Starlight Love", cat:"korean", kind:"Series", genre:"Romance", year:2025, rating:8.9, duration:"16 Episodes", lang:"Korean • Hindi Subs", quality:"1080p", poster:"korean", hue:26, episodes:16,
+     cast:"Lee Min-ho Jr., Choi Ara", director:"Yoon Seok-ho",
+     story:"Ek mashhoor singer aur ek aam si ladki — shohrat aur mohabbat ke darmiyan phansi ek pyari si kahani.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}, episodeLinks:{}},
+    {id:15, title:"The Palace Secret", cat:"korean", kind:"Series", genre:"Drama", year:2025, rating:8.7, duration:"20 Episodes", lang:"Korean • Hindi Subs", quality:"1080p", poster:"korean", hue:-28, episodes:20,
+     cast:"Jung Hae-in Jr., Seo Ye-ji Jr.", director:"Kim Won-seok",
+     story:"Shahi mehal ki deewaron ke peechay chhupa ek purana raaz, jo takht ki qismat badal sakta hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}, episodeLinks:{}},
+    {id:16, title:"Heart Signal Seoul", cat:"korean", kind:"Movie", genre:"Comedy", year:2026, rating:8.4, duration:"1h 51m", lang:"Korean • Hindi Subs", quality:"1080p", poster:"korean", hue:48,
+     cast:"Han So-hee Jr., Cha Eun-woo Jr.", director:"Park Joon-hwa",
+     story:"Ek dating app, do galat profiles aur ek perfect match — Seoul ki sab se mazaydar love story.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:26, title:"Winter in Busan", cat:"korean", kind:"Movie", genre:"Drama", year:2026, rating:8.6, duration:"2h 03m", lang:"Korean • Hindi Subs", quality:"1080p", poster:"korean", hue:-60,
+     cast:"Bae Suzy Jr., Gong Yoo Jr.", director:"Lee Chang-dong Jr.",
+     story:"Sardiyon ke Busan mein do purane dost barson baad milte hain, aur adhoori kahani phir se shuru hoti hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}},
+    {id:27, title:"Detective Han", cat:"korean", kind:"Series", genre:"Thriller", year:2025, rating:8.8, duration:"12 Episodes", lang:"Korean • Hindi Subs", quality:"1080p", poster:"korean", hue:90, episodes:12,
+     cast:"Han Ji-sung, Moon Chae-won Jr.", director:"Ahn Gil-ho",
+     story:"Seoul ka sab se tez detective aur ek aisa case jis ki har kadi us ke apne maazi se judi hai.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}, episodeLinks:{}},
+    {id:28, title:"Campus Hearts", cat:"korean", kind:"Series", genre:"Comedy", year:2025, rating:8.3, duration:"16 Episodes", lang:"Korean • Hindi Subs", quality:"1080p", poster:"korean", hue:140, episodes:16,
+     cast:"Kim Yoo-jung Jr., Park Bo-gum Jr.", director:"Shin Won-ho Jr.",
+     story:"University ki zindagi, pehli mohabbat aur doston ki shararatein — har episode mein hasi aur dil ki dharkan.",
+     watch:"", trailer:"", downloads:{"480p":"","720p":"","1080p":""}, episodeLinks:{}}
+  ];
+
+  /* Defaults taake naye title mein sirf zaroori cheezein likhni paren */
+  CATALOG.forEach(function(t){
+    t.watch = t.watch || "";
+    t.trailer = t.trailer || "";
+    t.downloads = Object.assign({"480p":"","720p":"","1080p":""}, t.downloads || {});
+    t.episodeLinks = t.episodeLinks || {};
+    t.cast = t.cast || "—";
+    t.director = t.director || "—";
+  });
+
+  var CATS = [
+    {key:"hindi", label:"Hindi Dubbed"},
+    {key:"bollywood", label:"Bollywood"},
+    {key:"hollywood", label:"Hollywood"},
+    {key:"korean", label:"Korean"}
+  ];
+
+  var PAGES = {
+    about: { title:"About PlayMovieHub", body:
+      "<p><strong>PlayMovieHub</strong> par Hindi Dubbed, Bollywood, Hollywood aur Korean movies &amp; series — sab ek jagah milti hain.</p>" +
+      "<p>Har title ke saath watch player aur 480p / 720p / 1080p download options diye jate hain, taake aap apni internet speed aur device ke hisaab se quality choose kar saken.</p>" +
+      "<p>Jo title aap dekhna chahte hain woh yahan na mile to <strong>Request a Title</strong> se humein bata dein — hum koshish karenge ke woh jald add ho jaye.</p>" },
+    contact: { title:"Contact", body:
+      "<p>Sawal, suggestion ya kisi title ki request ke liye hum se rabta karein.</p>" +
+      "<p>Title request ke liye footer mein <strong>Request a Title</strong> wala option use karein — request seedha hum tak pohanch jayegi.</p>" +
+      "<p>Copyright se mutaliq shikayat ke liye <strong>DMCA</strong> page dekhein.</p>" },
+    dmca: { title:"DMCA", body:
+      "<p>PlayMovieHub copyright ka ehtaram karta hai. Website par sirf wohi content stream aur download ke liye diya jata hai jis ke rights hamare paas hon ya jo licensed ho.</p>" +
+      "<p>Agar aap kisi content ke copyright owner hain aur samajhte hain ke aap ka content baghair ijazat yahan mojood hai, to humein tafseel ke saath likhein: content ka naam, asal source ka link, aur aap ke rights ka saboot.</p>" +
+      "<p>Durust notice milne par mutaliqa content jald az jald hata diya jayega.</p>" },
+    privacy: { title:"Privacy Policy", body:
+      "<p>PlayMovieHub aap ki privacy ka ehtaram karta hai. Website chalane ke liye hum sirf wohi maloomat istemal karte hain jo service behtar banane ke liye zaroori hon.</p>" +
+      "<p>Aap ki <strong>My List</strong> aur <strong>Continue Watching</strong> sirf aap ke apne browser mein save rehti hai — ye kahin upload ya share nahi hoti, aur browser ka data clear karne se khatam ho jati hai.</p>" +
+      "<p>Hum aap ki zaati maloomat kisi teesri party ko farokht nahi karte.</p>" },
+    terms: { title:"Terms of Use", body:
+      "<p>PlayMovieHub istemal karke aap in sharaait se ittefaq karte hain.</p>" +
+      "<p>Website ka content sirf zaati, ghair-tijarati istemal ke liye hai. Content ko baghair ijazat dobara taqseem ya tijarati maqsad ke liye istemal karna mana hai.</p>" +
+      "<p>Hum kisi bhi waqt website ke content ya features mein tabdeeli kar sakte hain.</p>" }
+  };
+
+  var state = {
+    cat:"all", genre:"all", year:"all", sort:"recommended", query:"",
+    myListOnly:false, myList:{}, recent:[], current:null, episode:1, heroIndex:0
+  };
+  var featured = CATALOG.filter(function(t){ return t.featured; });
+
+  /* My List + Continue Watching browser mein save — reload par bhi rehte hain.
+     Kuch bhi upload nahi hota; localStorage na mile to site waise hi chalti hai. */
+  var STORE_KEY = "playmoviehub-state-v1";
+  function saveState(){
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        myList: Object.keys(state.myList), recent: state.recent
+      }));
+    } catch(err){ /* private mode waghera — khamoshi se aage barhein */ }
+  }
+  (function loadState(){
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null");
+      if(!saved) return;
+      (saved.myList || []).forEach(function(id){ state.myList[id] = true; });
+      state.recent = (saved.recent || []).map(Number).filter(function(id){ return !!byId(id); });
+    } catch(err){ /* kharab data ho to demo defaults hi rahenge */ }
+  })();
+
+  var $ = function(id){ return document.getElementById(id); };
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 4200);
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function byId(id){ return CATALOG.filter(function(t){ return t.id === id; })[0]; }
+  function catLabel(key){
+    var c = CATS.filter(function(x){ return x.key === key; })[0];
+    return c ? c.label : key;
+  }
+
+  /* ---------- Link helpers ---------- */
+  function dlEntry(t, quality, episode){
+    var raw = null;
+    if(episode && t.episodeLinks[episode] && t.episodeLinks[episode].downloads){
+      raw = t.episodeLinks[episode].downloads[quality];
+    }
+    if(raw === null || raw === undefined || raw === "") raw = t.downloads[quality];
+    if(!raw) return { url:"", size:"" };
+    if(typeof raw === "string") return { url:raw, size:"" };
+    return { url:raw.url || "", size:raw.size || "" };
+  }
+  function watchUrl(t, episode){
+    if(episode && t.episodeLinks[episode] && t.episodeLinks[episode].watch){
+      return t.episodeLinks[episode].watch;
+    }
+    return t.watch || "";
+  }
+  function hasAnyLink(t){
+    if(t.watch) return true;
+    var qs = Object.keys(t.downloads);
+    for(var i = 0; i < qs.length; i++){ if(dlEntry(t, qs[i]).url) return true; }
+    var eps = Object.keys(t.episodeLinks);
+    for(var j = 0; j < eps.length; j++){
+      var e = t.episodeLinks[eps[j]];
+      if(e && (e.watch || (e.downloads && Object.keys(e.downloads).some(function(q){ return !!e.downloads[q]; })))) return true;
+    }
+    return false;
+  }
+  function isDirectVideo(url){
+    return /\.(mp4|webm|m3u8)(\?|#|$)/i.test(url);
+  }
+  function embedUrl(url){
+    var yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+    if(yt) return "https://www.youtube.com/embed/" + yt[1] + "?autoplay=1&rel=0";
+    var vm = url.match(/vimeo\.com\/(\d+)/);
+    if(vm) return "https://player.vimeo.com/video/" + vm[1] + "?autoplay=1";
+    return url;
+  }
+
+  /* ---------- Cards & sections ---------- */
+  function cardHTML(t){
+    return '<button type="button" class="card" data-open="' + t.id + '" aria-label="' + esc(t.title) + ' details">' +
+      '<span class="poster">' +
+        '<img src="' + posterSrc(t) + '" alt="' + esc(t.title) + ' poster art" loading="lazy" style="filter:hue-rotate(' + t.hue + 'deg)">' +
+        '<span class="shade"></span>' +
+        '<span class="quality">' + esc(t.quality) + '</span>' +
+        '<span class="kind">' + esc(t.kind) + '</span>' +
+        '<span class="play"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#fff"/></svg></span></span>' +
+        '<span class="ptitle">' + esc(t.title) + '</span>' +
+      '</span>' +
+      '<span class="card-body" style="display:block">' +
+        '<h3>' + esc(t.title) + '</h3>' +
+        '<span class="card-meta"><span class="star">★ ' + t.rating.toFixed(1) + '</span><span>' + t.year + '</span><span>' + esc(t.genre) + '</span><span>' + esc(t.duration) + '</span></span>' +
+      '</span>' +
+    '</button>';
+  }
+  function gridHTML(list){
+    return '<div class="grid">' + list.map(cardHTML).join("") + '</div>';
+  }
+  function sectionHTML(title, sub, list, viewAllCat){
+    return '<section><div class="section-head"><h2>' + title + '</h2>' +
+      (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') +
+      (viewAllCat ? '<button type="button" class="view-all" data-cat="' + viewAllCat + '">View All →</button>' : '') +
+      '</div>' + gridHTML(list) + '</section>';
+  }
+
+  function renderHome(){
+    var html = "";
+    if(state.recent.length){
+      var recentTitles = state.recent.map(byId).filter(Boolean);
+      html += sectionHTML('Continue <span class="accent">Watching</span>', "Jahan chhora tha, wahin se shuru karein", recentTitles, null);
+    }
+    var trending = CATALOG.slice().sort(function(a,b){ return b.rating - a.rating; }).slice(0,8);
+    html += sectionHTML('Trending <span class="accent">Now</span>', "Sab se zyada dekhe janay walay titles", trending, null);
+    var latest = CATALOG.slice().sort(function(a,b){ return b.id - a.id; }).slice(0,8);
+    html += sectionHTML('Latest <span class="accent">Added</span>', "Naye titles jo abhi add hue", latest, null);
+    CATS.forEach(function(c){
+      var list = CATALOG.filter(function(t){ return t.cat === c.key; });
+      html += sectionHTML('<span class="accent">' + esc(c.label) + '</span>', list.length + " titles", list, c.key);
+    });
+    var series = CATALOG.filter(function(t){ return t.kind === "Series"; });
+    html += sectionHTML('<span class="accent">Series</span>', series.length + " series • tamam episodes ke saath", series, "series");
+    $("homeSections").innerHTML = html;
+  }
+
+  function isBrowsing(){
+    return state.myListOnly || state.cat !== "all" || state.genre !== "all" ||
+           state.year !== "all" || state.query.trim() !== "";
+  }
+  function sortList(list){
+    var arr = list.slice();
+    if(state.sort === "latest") arr.sort(function(a,b){ return b.id - a.id; });
+    else if(state.sort === "rating") arr.sort(function(a,b){ return b.rating - a.rating; });
+    else if(state.sort === "year") arr.sort(function(a,b){ return b.year - a.year || b.rating - a.rating; });
+    else if(state.sort === "az") arr.sort(function(a,b){ return a.title.localeCompare(b.title); });
+    return arr;
+  }
+  function renderBrowse(){
+    var browsing = isBrowsing();
+    $("homeSections").hidden = browsing;
+    $("browseSection").hidden = !browsing;
+    if(!browsing) return;
+    var q = state.query.trim().toLowerCase();
+    var list = CATALOG.filter(function(t){
+      if(state.myListOnly && !state.myList[t.id]) return false;
+      if(state.cat === "series" && t.kind !== "Series") return false;
+      if(state.cat !== "all" && state.cat !== "series" && t.cat !== state.cat) return false;
+      if(state.genre !== "all" && t.genre !== state.genre) return false;
+      if(state.year !== "all" && String(t.year) !== state.year) return false;
+      if(q && (t.title + " " + t.genre + " " + t.lang + " " + t.cast + " " + catLabel(t.cat)).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    list = sortList(list);
+    var title = "Results";
+    if(state.myListOnly) title = "My List";
+    else if(q) title = 'Search: "' + state.query.trim() + '"';
+    else if(state.cat === "series") title = "Series";
+    else if(state.cat !== "all") title = catLabel(state.cat);
+    else if(state.genre !== "all") title = state.genre;
+    else if(state.year !== "all") title = state.year + " Titles";
+    $("browseTitle").textContent = title;
+    $("browseSub").textContent = list.length + (list.length === 1 ? " title" : " titles");
+    $("browseGrid").innerHTML = list.map(cardHTML).join("");
+    $("browseEmpty").hidden = list.length > 0;
+    if(state.myListOnly && list.length === 0){
+      $("browseEmpty").innerHTML = "<strong>My List khaali hai</strong>Kisi bhi title par “+ My List” dabayein, woh yahan nazar aayega.";
+    } else {
+      $("browseEmpty").innerHTML = "<strong>Kuch nahi mila</strong>Search ya filter change karke dobara try karein.";
+    }
+  }
+
+  function syncNav(){
+    document.querySelectorAll("#mainNav button, .filters .chip").forEach(function(b){
+      b.classList.toggle("active", !state.myListOnly && b.getAttribute("data-cat") === state.cat);
+    });
+    $("myListBtn").classList.toggle("active", state.myListOnly);
+    $("myListCount").textContent = Object.keys(state.myList).length;
+  }
+  function setCategory(cat){
+    state.cat = cat;
+    state.myListOnly = false;
+    syncNav(); renderBrowse();
+  }
+
+  /* ---------- Hero ---------- */
+  function renderHero(){
+    var t = featured[state.heroIndex];
+    $("heroBg").style.backgroundImage = "url(" + posterSrc(t) + ")";
+    $("heroTag").textContent = t.tag || "Featured";
+    $("heroTitle").textContent = t.title;
+    $("heroMeta").innerHTML =
+      '<span class="star">★ ' + t.rating.toFixed(1) + '</span><span>' + t.year + '</span>' +
+      '<span>' + esc(t.genre) + '</span><span>' + esc(t.duration) + '</span>' +
+      '<span class="badge">' + esc(t.quality) + '</span><span class="badge">' + esc(t.lang) + '</span>';
+    $("heroStory").textContent = t.story;
+    $("heroDots").innerHTML = featured.map(function(f,i){
+      return '<button type="button" data-hero="' + i + '" class="' + (i === state.heroIndex ? "active" : "") +
+        '" aria-label="Show ' + esc(f.title) + '"></button>';
+    }).join("");
+  }
+  function heroNext(){
+    state.heroIndex = (state.heroIndex + 1) % featured.length;
+    renderHero();
+  }
+  var heroTimer = setInterval(heroNext, 7000);
+  function heroGo(i){
+    state.heroIndex = i;
+    renderHero();
+    clearInterval(heroTimer);
+    heroTimer = setInterval(heroNext, 7000);
+  }
+
+  /* ---------- Download buttons ---------- */
+  var DL_SIZES = { "480p":"~350 MB", "720p":"~900 MB", "1080p":"~1.8 GB" };
+  function downloadRowHTML(t, episode){
+    return ["480p","720p","1080p"].map(function(q){
+      var entry = dlEntry(t, q, episode);
+      var icon = '<span class="dl-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg></span>';
+      if(entry.url){
+        return '<a class="dl-btn" href="' + esc(entry.url) + '" target="_blank" rel="noopener noreferrer">' + icon +
+          '<span>Download ' + q + '<small>' + esc(entry.size || DL_SIZES[q]) + ' • MP4</small></span></a>';
+      }
+      return '<button type="button" class="dl-btn" data-dl-soon="' + q + '">' + icon +
+        '<span>Download ' + q + '<small class="soon">Jald aa raha hai</small></span></button>';
+    }).join("");
+  }
+
+  /* ---------- Detail ---------- */
+  function openDetail(t){
+    state.current = t;
+    $("detailBackdrop").style.backgroundImage = "url(" + posterSrc(t) + ")";
+    var img = $("detailPoster");
+    img.src = posterSrc(t);
+    img.alt = t.title + " poster art";
+    img.style.filter = "hue-rotate(" + t.hue + "deg)";
+    $("detailTitle").textContent = t.title;
+    $("detailMeta").innerHTML =
+      '<span class="star">★ ' + t.rating.toFixed(1) + '</span><span>' + t.year + '</span>' +
+      '<span>' + esc(t.genre) + '</span><span>' + esc(t.duration) + '</span>' +
+      '<span class="badge">' + esc(t.quality) + '</span>';
+    $("detailStory").textContent = t.story;
+    var rows = [
+      ["Category", catLabel(t.cat)], ["Type", t.kind], ["Language", t.lang],
+      ["Genre", t.genre], ["Release Year", t.year], ["Quality", t.quality],
+      ["Cast", t.cast], ["Director", t.director]
+    ];
+    $("detailGrid").innerHTML = rows.map(function(r){
+      return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>";
+    }).join("");
+    $("detailTrailer").hidden = !t.trailer;
+    updateListBtn();
+    $("downloadHint").textContent = t.kind === "Series"
+      ? "Poori series ki quality choose karein — har episode ka download player ke andar bhi milega:"
+      : "Apni pasand ki quality choose karein:";
+    $("downloadRow").innerHTML = downloadRowHTML(t, null);
+    var related = CATALOG.filter(function(x){
+      return x.id !== t.id && (x.cat === t.cat || x.genre === t.genre);
+    }).sort(function(a,b){
+      var sa = (a.cat === t.cat ? 2 : 0) + (a.genre === t.genre ? 1 : 0);
+      var sb = (b.cat === t.cat ? 2 : 0) + (b.genre === t.genre ? 1 : 0);
+      return sb - sa || b.rating - a.rating;
+    }).slice(0,4);
+    $("relatedBox").hidden = related.length === 0;
+    $("relatedGrid").innerHTML = related.map(cardHTML).join("");
+    $("detailOverlay").classList.add("open");
+    $("detailOverlay").scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+  function updateListBtn(){
+    var t = state.current;
+    $("detailList").textContent = (t && state.myList[t.id]) ? "✓ In My List" : "+ My List";
+  }
+  function closeOverlay(id){
+    $(id).classList.remove("open");
+    if(id === "playerOverlay"){
+      $("playerWrap").innerHTML = "";
+    }
+    if(!document.querySelector(".overlay.open")) document.body.style.overflow = "";
+  }
+  function openSheet(id){
+    $(id).classList.add("open");
+    $(id).scrollTop = 0;
+    document.body.style.overflow = "hidden";
+  }
+
+  /* ---------- Player ---------- */
+  function setPlayerMedia(url, title){
+    var wrap = $("playerWrap");
+    if(isDirectVideo(url)){
+      wrap.innerHTML = '<video controls playsinline preload="metadata" src="' + esc(url) + '"></video>';
+      var v = wrap.querySelector("video");
+      var p = v.play();
+      if(p && p.catch) p.catch(function(){ /* user khud play dabaye ga */ });
+    } else {
+      wrap.innerHTML = '<iframe src="' + esc(embedUrl(url)) + '" title="' + esc(title) +
+        ' player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    }
+  }
+  function markRecent(t){
+    state.recent = [t.id].concat(state.recent.filter(function(id){ return id !== t.id; })).slice(0,8);
+    saveState();
+    if(!isBrowsing()) renderHome();
+  }
+  function openPlayer(t, episode){
+    state.current = t;
+    state.episode = episode || 1;
+    var isSeries = t.kind === "Series" && t.episodes;
+    $("playerTitle").textContent = t.title + (isSeries ? " — Episode " + state.episode : "");
+    $("playerSub").textContent = t.year + " • " + t.genre + " • " + t.lang + " • " + t.quality +
+      (isSeries ? " • Season 1" : "");
+    var url = watchUrl(t, isSeries ? state.episode : null);
+    var note = $("playerNote");
+    if(url){
+      note.hidden = true;
+      note.textContent = "";
+      setPlayerMedia(url, t.title);
+    } else {
+      note.hidden = false;
+      note.innerHTML = "Is title ka watch link abhi nahi laga — abhi player mein ek <strong>sample video</strong> chal rahi hai. Link lagtay hi yahan asal video chalegi.";
+      setPlayerMedia(SAMPLE_VIDEO, t.title);
+    }
+    var box = $("episodesBox");
+    $("playerActions").hidden = !isSeries;
+    if(isSeries){
+      box.hidden = false;
+      var html = "";
+      for(var i = 1; i <= t.episodes; i++){
+        html += '<button type="button" class="ep-btn' + (i === state.episode ? " active" : "") + '" data-ep="' + i + '">' +
+          "Episode " + i + "<small>Season 1" + (watchUrl(t, i) ? " • Ready" : "") + "</small></button>";
+      }
+      $("episodeList").innerHTML = html;
+      $("prevEp").disabled = state.episode <= 1;
+      $("nextEp").disabled = state.episode >= t.episodes;
+    } else {
+      box.hidden = true;
+      $("episodeList").innerHTML = "";
+    }
+    $("playerDlTitle").textContent = isSeries
+      ? "Download — Episode " + state.episode
+      : "Download";
+    $("playerDownloadRow").innerHTML = downloadRowHTML(t, isSeries ? state.episode : null);
+    $("detailOverlay").classList.remove("open");
+    openSheet("playerOverlay");
+    markRecent(t);
+  }
+
+  /* ---------- Info pages & link status ---------- */
+  function openPage(key){
+    var page = PAGES[key];
+    if(!page) return;
+    $("infoTitle").textContent = page.title;
+    $("infoBody").innerHTML = page.body;
+    openSheet("infoOverlay");
+  }
+  function renderLinkStatus(){
+    var ready = CATALOG.filter(hasAnyLink).length;
+    $("linkStatus").innerHTML = "Catalog: <strong>" + CATALOG.length + " titles</strong> • " +
+      "Watch/download links lag chuke: <strong>" + ready + " / " + CATALOG.length + "</strong>" +
+      (ready < CATALOG.length ? " • Baqi titles ke links jald aa rahe hain." : " • Tamam titles ready hain!");
+  }
+
+  /* ---------- Events ---------- */
+  document.addEventListener("click", function(e){
+    var open = e.target.closest("[data-open]");
+    if(open){
+      var t = byId(Number(open.getAttribute("data-open")));
+      if(t) openDetail(t);
+      return;
+    }
+    var catBtn = e.target.closest("[data-cat]");
+    if(catBtn){
+      setCategory(catBtn.getAttribute("data-cat"));
+      document.querySelector("main").scrollIntoView({behavior:"smooth", block:"start"});
+      return;
+    }
+    var pageBtn = e.target.closest("[data-page]");
+    if(pageBtn){ openPage(pageBtn.getAttribute("data-page")); return; }
+    var heroDot = e.target.closest("[data-hero]");
+    if(heroDot){ heroGo(Number(heroDot.getAttribute("data-hero"))); return; }
+    var dlSoon = e.target.closest("[data-dl-soon]");
+    if(dlSoon){
+      toast("“" + state.current.title + "” ki " + dlSoon.getAttribute("data-dl-soon") +
+        " download link abhi nahi lagi — jald aa rahi hai.");
+      return;
+    }
+    var ep = e.target.closest("[data-ep]");
+    if(ep){
+      openPlayer(state.current, Number(ep.getAttribute("data-ep")));
+      return;
+    }
+    if(e.target.closest("[data-close]")){
+      closeOverlay(e.target.closest(".overlay").id);
+      return;
+    }
+    if(e.target.classList && e.target.classList.contains("overlay")){
+      closeOverlay(e.target.id);
+    }
+  });
+
+  $("searchInput").addEventListener("input", function(e){
+    state.query = e.target.value;
+    if(state.query.trim() !== ""){
+      state.cat = "all";
+      state.myListOnly = false;
+      syncNav();
+    }
+    renderBrowse();
+  });
+  $("genreSelect").addEventListener("change", function(e){
+    state.genre = e.target.value;
+    renderBrowse();
+  });
+  $("yearSelect").addEventListener("change", function(e){
+    state.year = e.target.value;
+    renderBrowse();
+  });
+  $("sortSelect").addEventListener("change", function(e){
+    state.sort = e.target.value;
+    renderBrowse();
+  });
+  $("myListBtn").addEventListener("click", function(){
+    state.myListOnly = !state.myListOnly;
+    syncNav(); renderBrowse();
+    document.querySelector("main").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  function goHome(e){
+    e.preventDefault();
+    state.query = ""; $("searchInput").value = "";
+    state.genre = "all"; $("genreSelect").value = "all";
+    state.year = "all"; $("yearSelect").value = "all";
+    setCategory("all");
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  $("logoHome").addEventListener("click", goHome);
+  $("logoHome2").addEventListener("click", goHome);
+
+  $("heroWatch").addEventListener("click", function(){ openPlayer(featured[state.heroIndex]); });
+  $("heroInfo").addEventListener("click", function(){ openDetail(featured[state.heroIndex]); });
+  $("heroDownload").addEventListener("click", function(){
+    openDetail(featured[state.heroIndex]);
+    setTimeout(function(){
+      document.querySelector(".download-box").scrollIntoView({behavior:"smooth", block:"center"});
+    }, 60);
+  });
+  $("detailWatch").addEventListener("click", function(){ openPlayer(state.current); });
+  $("detailTrailer").addEventListener("click", function(){
+    var t = state.current;
+    if(!t || !t.trailer) return;
+    $("playerTitle").textContent = t.title + " — Trailer";
+    $("playerSub").textContent = t.year + " • " + t.genre + " • Trailer";
+    $("playerNote").hidden = true;
+    $("episodesBox").hidden = true;
+    $("playerActions").hidden = true;
+    $("playerDlTitle").textContent = "Download";
+    $("playerDownloadRow").innerHTML = downloadRowHTML(t, null);
+    setPlayerMedia(t.trailer, t.title + " trailer");
+    $("detailOverlay").classList.remove("open");
+    openSheet("playerOverlay");
+  });
+  $("detailList").addEventListener("click", function(){
+    var t = state.current;
+    if(state.myList[t.id]){
+      delete state.myList[t.id];
+      toast("“" + t.title + "” My List se hata diya gaya.");
+    } else {
+      state.myList[t.id] = true;
+      toast("“" + t.title + "” My List mein add ho gaya.");
+    }
+    saveState();
+    updateListBtn(); syncNav();
+    if(state.myListOnly) renderBrowse();
+  });
+  $("prevEp").addEventListener("click", function(){
+    if(state.episode > 1) openPlayer(state.current, state.episode - 1);
+  });
+  $("nextEp").addEventListener("click", function(){
+    if(state.current.episodes && state.episode < state.current.episodes){
+      openPlayer(state.current, state.episode + 1);
+    }
+  });
+  $("requestBtn").addEventListener("click", function(){ openSheet("requestOverlay"); });
+  $("requestForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var title = $("reqTitle").value.trim();
+    if(!title) return;
+    var category = $("reqCat").value;
+    var note = $("reqNote").value.trim();
+    function finish(msg){
+      toast(msg);
+      closeOverlay("requestOverlay");
+      $("requestForm").reset();
+      $("requestSubmit").disabled = false;
+    }
+    function copyFallback(){
+      var text = "PlayMovieHub Title Request\n" +
+        "Naam: " + title + "\n" +
+        "Category: " + category +
+        (note ? "\nNote: " + note : "");
+      var msg = "Request copy ho gayi — ab ye text humein bhej dein, hum title add karne ki koshish karenge.";
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(
+          function(){ finish(msg); },
+          function(){ fallbackCopy(text); finish(msg); });
+      } else {
+        fallbackCopy(text);
+        finish(msg);
+      }
+    }
+    /* Supabase key lagi ho to request seedha title_requests table mein jati hai
+       (public-insert policy pehle se lagi hai). Key na ho ya network fail ho
+       to purana copy-wala tareeqa hi chalega — request zaya nahi hogi. */
+    if(SUPABASE_ANON_KEY && window.fetch){
+      $("requestSubmit").disabled = true;
+      fetch(SUPABASE_URL + "/rest/v1/title_requests", {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({ title_name: title, category: category, message: note || null })
+      }).then(function(r){
+        if(r.ok){
+          finish("Shukriya! Aap ki request mil gayi — hum title add karne ki koshish karenge.");
+        } else {
+          copyFallback();
+        }
+      }).catch(copyFallback);
+    } else {
+      copyFallback();
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch(err){ /* clipboard unavailable */ }
+    document.body.removeChild(ta);
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+      ["playerOverlay","detailOverlay","infoOverlay","requestOverlay"].forEach(closeOverlay);
+    }
+  });
+  window.addEventListener("scroll", function(){
+    $("backTop").classList.toggle("show", window.scrollY > 700);
+  }, {passive:true});
+  $("backTop").addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+
+  /* ---------- Supabase se asal catalog (key lagne par) ---------- */
+  function mapSupabaseTitle(row, i, episodesByTitle){
+    var catMap = {"hindi-dubbed":"hindi","bollywood":"bollywood","hollywood":"hollywood","korean":"korean"};
+    var langMap = {"hindi":"Hindi Dubbed","bollywood":"Hindi","hollywood":"English","korean":"Korean \u2022 Hindi Subs"};
+    var cat = catMap[row.category] || "hollywood";
+    var eps = episodesByTitle[row.id] || [];
+    var episodeLinks = {};
+    eps.forEach(function(ep){
+      episodeLinks[ep.episode_number] = {
+        watch: ep.watch_url || "",
+        downloads: {"480p":ep.download_480p || "", "720p":ep.download_720p || "", "1080p":ep.download_1080p || ""}
+      };
+    });
+    var posterByCat = {"hindi":"hero","bollywood":"bollywood","hollywood":"action","korean":"korean"};
+    return {
+      id: 1000 + i,
+      title: row.name,
+      cat: cat,
+      kind: row.type === "series" ? "Series" : "Movie",
+      genre: row.genre || "Drama",
+      year: row.year || new Date().getFullYear(),
+      rating: row.rating != null ? Number(row.rating) : 0,
+      duration: row.duration || (eps.length ? eps.length + " Episodes" : ""),
+      lang: langMap[cat],
+      quality: row.download_1080p ? "1080p" : (row.download_720p ? "720p" : "HD"),
+      poster: posterByCat[cat],
+      posterUrl: row.poster_url || "",
+      hue: 0,
+      featured: !!row.featured,
+      episodes: eps.length || undefined,
+      cast: row.cast_members || "\u2014",
+      director: row.director || "\u2014",
+      story: row.description || "",
+      watch: row.watch_url || "",
+      trailer: row.trailer_url || "",
+      downloads: {"480p":row.download_480p || "", "720p":row.download_720p || "", "1080p":row.download_1080p || ""},
+      episodeLinks: episodeLinks
+    };
+  }
+
+  function loadSupabaseCatalog(){
+    if(!SUPABASE_ANON_KEY || !window.fetch) return;
+    var headers = {"apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY};
+    Promise.all([
+      fetch(SUPABASE_URL + "/rest/v1/titles?select=*&published=eq.true&order=created_at.desc", {headers: headers}).then(function(r){ return r.ok ? r.json() : []; }),
+      fetch(SUPABASE_URL + "/rest/v1/episodes?select=*&order=season.asc,episode_number.asc", {headers: headers}).then(function(r){ return r.ok ? r.json() : []; })
+    ]).then(function(results){
+      var rows = results[0], episodes = results[1];
+      if(!rows || !rows.length) return;
+      var byTitle = {};
+      (episodes || []).forEach(function(ep){
+        (byTitle[ep.title_id] = byTitle[ep.title_id] || []).push(ep);
+      });
+      var mapped = rows.map(function(row, i){ return mapSupabaseTitle(row, i, byTitle); });
+      CATALOG.length = 0;
+      mapped.forEach(function(t){ CATALOG.push(t); });
+      featured = CATALOG.filter(function(t){ return t.featured; });
+      if(!featured.length) featured = CATALOG.slice(0, 4);
+      state.heroIndex = 0;
+      initYears();
+      renderHero();
+      renderHome();
+      renderLinkStatus();
+    }).catch(function(){});
+  }
+
+  /* ---------- Init ---------- */
+  function initYears(){
+    var years = [];
+    CATALOG.forEach(function(t){ if(years.indexOf(t.year) === -1) years.push(t.year); });
+    years.sort(function(a,b){ return b - a; });
+    $("yearSelect").innerHTML = '<option value="all">All Years</option>' +
+      years.map(function(y){ return '<option value="' + y + '">' + y + '</option>'; }).join("");
+  }
+  $("yearNow").textContent = new Date().getFullYear();
+  initYears();
+  renderHero();
+  renderHome();
+  syncNav();
+  renderLinkStatus();
+  loadSupabaseCatalog();
+})();
+</script>
+</body>
+</html>
